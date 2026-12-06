@@ -1,0 +1,32 @@
+
+name: Update cache on every commit
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare cache directory
+        run: mkdir -p prime-numbers
+
+      - name: Save or restore cache
+        uses: actions/cache@v6
+        with:
+          path: prime-numbers
+          key: primes-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            primes-${{ runner.os }}-
+
+      - name: Confirm completion
+        run: echo "Cache workflow completed successfully"
